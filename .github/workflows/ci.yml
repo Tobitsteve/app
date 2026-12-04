@@ -1,0 +1,34 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Audit des dépendances de production (échoue si faille haute/critique)
+        run: npm audit --omit=dev --audit-level=high
+      - run: npm run lint --workspace=apps/web
+      - run: npx tsc --noEmit --project apps/web
+        continue-on-error: false
+      - run: npm run test --workspace=apps/web
+      - name: Build (variables factices : rien de secret en CI)
+        run: npm run build --workspace=apps/web
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://ci.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-anon-key
+  sql-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests d'isolation SQL (PostgreSQL 16)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql >/dev/null
+          sudo pg_ctlcluster $(ls /usr/lib/postgresql) main start
+          sudo bash supabase/tests/run.sh

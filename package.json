@@ -1,0 +1,21 @@
+{
+  "name": "buildtrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plateforme SaaS de gestion des petites entreprises du BTP",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=apps/web",
+    "lint": "npm run lint --workspace=apps/web",
+    "db:push": "supabase db push",
+    "db:reset": "supabase db reset",
+    "db:types": "supabase gen types typescript --local > apps/web/src/types/database.ts"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

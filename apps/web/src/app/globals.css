@@ -1,0 +1,241 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ───────────────────────────────────────────────
+   BuildTrack — thème
+   Bleu marine (chantier / confiance) + orange sécurité (action)
+   ─────────────────────────────────────────────── */
+@theme inline {
+  /* Polices */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-sora), var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Palette de marque (rend utilisables bg-primary-900, text-accent-500, etc.) */
+  --color-primary-50: #eef3fb;
+  --color-primary-100: #d9e4f5;
+  --color-primary-200: #b5c9ea;
+  --color-primary-300: #8aa8da;
+  --color-primary-400: #5a80c4;
+  --color-primary-500: #3a62ab;
+  --color-primary-600: #2b4c8f;
+  --color-primary-700: #213b72;
+  --color-primary-800: #182c57;
+  --color-primary-900: #11213f;
+  --color-primary-950: #0a1428;
+
+  --color-accent-50: #fff6ed;
+  --color-accent-100: #ffead5;
+  --color-accent-200: #fed3aa;
+  --color-accent-300: #fdb674;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-700: #c2410c;
+  --color-accent-800: #9a3412;
+  --color-accent-900: #7c2d12;
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  /* Tokens shadcn */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+:root {
+  --background: #f5f7fb;
+  --foreground: #0f1a30;
+  --card: #ffffff;
+  --card-foreground: #0f1a30;
+  --popover: #ffffff;
+  --popover-foreground: #0f1a30;
+  --primary: #14284f;
+  --primary-foreground: #ffffff;
+  --secondary: #e9eef7;
+  --secondary-foreground: #14284f;
+  --muted: #eef1f7;
+  --muted-foreground: #5b6779;
+  --accent: #fff1e4;
+  --accent-foreground: #14284f;
+  --destructive: #dc2626;
+  --border: #e1e6ef;
+  --input: #d5dce9;
+  --ring: #f97316;
+  --success: #059669;
+  --warning: #d97706;
+  --info: #2b6cd6;
+  --chart-1: #f97316;
+  --chart-2: #2b4c8f;
+  --chart-3: #059669;
+  --chart-4: #d97706;
+  --chart-5: #8aa8da;
+  --radius: 0.75rem;
+  --sidebar: #0d1b38;
+  --sidebar-foreground: #c9d4ea;
+  --sidebar-primary: #f97316;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #172a52;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 8%);
+  --sidebar-ring: #f97316;
+}
+
+.dark {
+  --background: #0a1428;
+  --foreground: #eef3fb;
+  --card: #11213f;
+  --card-foreground: #eef3fb;
+  --popover: #11213f;
+  --popover-foreground: #eef3fb;
+  --primary: #f97316;
+  --primary-foreground: #0a1428;
+  --secondary: #182c57;
+  --secondary-foreground: #eef3fb;
+  --muted: #182c57;
+  --muted-foreground: #8fa0bf;
+  --accent: #182c57;
+  --accent-foreground: #eef3fb;
+  --destructive: #f87171;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 15%);
+  --ring: #fb923c;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --info: #7aa7f0;
+  --sidebar: #0a1428;
+  --sidebar-foreground: #c9d4ea;
+  --sidebar-primary: #f97316;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #172a52;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 8%);
+  --sidebar-ring: #fb923c;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    background-image:
+      radial-gradient(ellipse 70% 40% at 50% -10%, rgb(249 115 22 / 0.06), transparent),
+      radial-gradient(ellipse 60% 40% at 0% 100%, rgb(43 76 143 / 0.07), transparent);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* Délais d'apparition échelonnés */
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+
+/* Fond « plan d'architecte » */
+.bg-blueprint {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+}
+
+/* Héros marine avec lueur orange */
+.bg-hero {
+  background:
+    radial-gradient(ellipse 50% 60% at 85% 0%, rgb(249 115 22 / 0.28), transparent 60%),
+    radial-gradient(ellipse 60% 70% at 0% 100%, rgb(58 98 171 / 0.45), transparent 60%),
+    linear-gradient(160deg, #0a1428 0%, #11213f 55%, #182c57 100%);
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--color-primary-800), var(--color-accent-500));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -12px rgb(17 33 63 / 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
